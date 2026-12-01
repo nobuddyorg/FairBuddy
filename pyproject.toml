@@ -7,12 +7,12 @@ dev = [
   "coverage>=7.17.2",
   "pytest>=9.2.0",
   "awscli>=1.46.3",
-  "prek>=0.5.10",
+  "prek>=0.5.11",
   "pytest-cov>=7.1.0",
-  "ruff>=0.17.4",
-  "ty>=0.0.99",
-  "uv-build>=0.13.7",
-  "cosmic-ray>=8.8.0",
+  "ruff>=0.17.6",
+  "ty>=0.0.107",
+  "uv-build>=0.13.9",
+  "cosmic-ray>=8.9.0",
 ]
 
 [tool.pytest.ini_options]
