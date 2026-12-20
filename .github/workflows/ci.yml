@@ -72,7 +72,6 @@ jobs:
 
     permissions:
       contents: read
-      pull-requests: write
       checks: write
 
     steps:
@@ -103,6 +102,7 @@ jobs:
         if: ${{ always() && !env.ACT }}
         with:
           check_name: "Unit Tests"
+          comment_mode: off
           files: |
             reports/test-results.xml
 
@@ -124,12 +124,9 @@ jobs:
           slug: nobuddyorg/FairBuddy
         if: ${{ !env.ACT }}
 
-      - name: Add Coverage PR Comment
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88
-        if: ${{ github.event_name == 'pull_request' && !env.ACT }}
-        with:
-          recreate: true
-          path: code-coverage-results.md
+      - name: Add Coverage to Job Summary
+        if: ${{ always() && hashFiles('code-coverage-results.md') != '' }}
+        run: cat code-coverage-results.md >> "$GITHUB_STEP_SUMMARY"
 
   mutation-testing:
     runs-on: ubuntu-latest
@@ -144,7 +141,6 @@ jobs:
 
     permissions:
       contents: read
-      pull-requests: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -171,13 +167,9 @@ jobs:
           PULUMI_CONFIG_PASSPHRASE: dummy-passphrase
         run: ./scripts/test/mutation.sh 80
 
-      - name: Add Mutation Testing PR Comment
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88
-        if: ${{ github.event_name == 'pull_request' && !env.ACT }}
-        with:
-          header: mutation-testing
-          recreate: true
-          path: reports/mutation-summary.md
+      - name: Add Mutation Testing to Job Summary
+        if: ${{ always() && hashFiles('reports/mutation-summary.md') != '' }}
+        run: cat reports/mutation-summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Fail if mutation score is below threshold
         if: steps.mutation.outcome == 'failure'
@@ -186,7 +178,6 @@ jobs:
   frontend-tests:
     permissions:
       checks: write
-      pull-requests: write
       contents: read
 
     needs:
@@ -237,6 +228,7 @@ jobs:
         if: ${{ always() && !env.ACT }}
         with:
           check_name: "Playwright UI Tests"
+          comment_mode: off
           files: ./frontend/results/junit.xml
 
   integration-tests:

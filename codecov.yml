@@ -1,0 +1,2 @@
+# Coverage is reported in the CI job summary; no PR comments. Commit statuses stay on.
+comment: false
