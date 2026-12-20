@@ -51,18 +51,18 @@ def test_deploy_and_table_access(dynamodb_client, aws_region):
     # --- DynamoDB access test ---
     # Generate a unique test ID
     test_id = str(uuid.uuid4())
-    test_item = {"item": {"S": test_id}, "value": {"S": "hello"}}
+    test_item = {"pk": {"S": test_id}, "sk": {"S": "META"}, "value": {"S": "hello"}}
 
     # Put the item
     dynamodb_client.put_item(TableName=table_name, Item=test_item)
 
     # Get the item back
-    response = dynamodb_client.get_item(TableName=table_name, Key={"item": {"S": test_id}})
+    response = dynamodb_client.get_item(TableName=table_name, Key={"pk": {"S": test_id}, "sk": {"S": "META"}})
     assert "Item" in response
     assert response["Item"]["value"]["S"] == "hello"
 
     # Clean up the test item
-    dynamodb_client.delete_item(TableName=table_name, Key={"item": {"S": test_id}})
+    dynamodb_client.delete_item(TableName=table_name, Key={"pk": {"S": test_id}, "sk": {"S": "META"}})
 
     # --- End DynamoDB access test ---
 
