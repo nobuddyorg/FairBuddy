@@ -1,4 +1,0 @@
-{
-  "entry": ["load/*.js"],
-  "ignoreDependencies": ["k6"]
-}

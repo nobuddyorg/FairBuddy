@@ -1,18 +1,14 @@
-#!/bin/bash
-# Description: Run unit tests with coverage reporting
+#!/usr/bin/env bash
+# Description: Run the unit tests with coverage.
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../" > /dev/null || exit
+set -euo pipefail
 
-uv sync
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+
 uv run pytest \
   -m "not integration" \
   --junitxml=reports/test-results.xml \
   --cov=services \
   --cov-report=term-missing \
   --cov-report=xml:reports/coverage.xml \
-  --cov-report=html:reports/htmlcov \
   --cov-fail-under=80
-pytest_exit_code=$?
-
-popd > /dev/null || exit
-exit "$pytest_exit_code"

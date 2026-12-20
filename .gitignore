@@ -3,12 +3,9 @@
 **/__pycache__/
 **/.pytest_cache/
 **/*.pyc
-.complexipy_cache/
 .env
-.coverage
 .coverage*
 **/coverage/
 **/reports/
-**/.gremlins_cache/
 .secrets
 build/

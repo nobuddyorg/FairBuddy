@@ -1,10 +1,8 @@
-#!/bin/bash
-# Description: Run all pre-commit hooks
+#!/usr/bin/env bash
+# Description: Run all pre-commit hooks.
 
 set -euo pipefail
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../" > /dev/null || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 uv run prek run --all-files
-
-popd > /dev/null || exit

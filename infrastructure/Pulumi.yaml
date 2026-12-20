@@ -5,7 +5,5 @@ runtime:
   options:
     toolchain: uv
     virtualenv: .venv
-config:
-  pulumi:tags:
-    value:
-      pulumi:template: aws-python
+backend:
+  url: s3://fairbuddy-pulumi-state

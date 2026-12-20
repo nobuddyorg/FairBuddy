@@ -1,11 +1,8 @@
-#!/bin/bash
-# Description: Run unit tests
+#!/usr/bin/env bash
+# Description: Run the unit tests.
 
 set -euo pipefail
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../" > /dev/null || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
-uv sync
 uv run pytest -m "not integration"
-
-popd > /dev/null || exit

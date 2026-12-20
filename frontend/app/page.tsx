@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { withBasePath } from "./lib/env";
+import { withBasePath } from "./lib/basePath";
 
 export default function Home() {
   return (

@@ -1,11 +1,9 @@
-#!/bin/bash
-# Description: Build a production ready frontend bundle for deployment.
+#!/usr/bin/env bash
+# Description: Build the static frontend export.
 
 set -euo pipefail
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../frontend" > /dev/null || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../../frontend"
 
 npm ci
 npm run build
-
-popd > /dev/null || exit

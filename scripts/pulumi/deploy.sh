@@ -1,13 +1,10 @@
-#!/bin/bash
-# Description: This script deploys the infrastructure using Pulumi.
+#!/usr/bin/env bash
+# Description: Package the Lambda and deploy the stack.
 
 set -euo pipefail
 
-"$(dirname "${BASH_SOURCE[0]}")/../service/package.sh"
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../infrastructure" > /dev/null || exit
-
-pulumi login s3://fairbuddy-pulumi-state
+scripts/service/package.sh
+cd infrastructure
 pulumi up --stack "${STACK:-dev}"
-
-popd > /dev/null || exit
