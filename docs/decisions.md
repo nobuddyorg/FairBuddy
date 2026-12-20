@@ -46,7 +46,7 @@
 - Separate AWS accounts for dev and prod, one Pulumi stack each, KMS secrets provider, OIDC deploy roles.
 - Until those accounts exist, everything runs as the `dev` stack in the current account.
 - Stack config: `fairbuddy:protect` (prod: `true`) turns on deletion protection and drops the localhost origin and callbacks.
-- The scripts act on `$STACK` (default `dev`).
+- The scripts act on `$STACK` (default `dev`). The region is `eu-central-1`, pinned in the stack config.
 - The Pages build reads the repository variables `API_URL`, `LOGIN_URL` and `USER_POOL_CLIENT_ID` (stack outputs, not secrets), for example `gh variable set API_URL --body "$(pulumi stack output api_url)"`.
 
 ## Lambda packaging
