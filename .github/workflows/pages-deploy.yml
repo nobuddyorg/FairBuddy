@@ -1,8 +1,7 @@
 name: Deploy Pages
 
 on:
-  push:
-    branches: [ main ]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -15,6 +14,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: read
+
     defaults:
       run:
         working-directory: frontend
@@ -30,8 +34,14 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
+      - name: Read the Pages site URL
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
       - run: npm ci
       - run: npm run build
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
       - run: test -d out && test -f out/index.html
       - run: touch out/.nojekyll
 

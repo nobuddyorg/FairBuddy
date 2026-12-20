@@ -1,6 +1,8 @@
 #!/bin/bash
 # Description: Run integration tests
 
+set -euo pipefail
+
 pushd "$(dirname "${BASH_SOURCE[0]}")/../../" > /dev/null || exit
 
 if [ -z "${PULUMI_CONFIG_PASSPHRASE:-}" ]; then
