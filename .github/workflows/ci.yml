@@ -255,7 +255,6 @@ jobs:
         if: ${{ !env.ACT }}
 
       - name: Run integration tests
-        working-directory: infrastructure
         if: ${{ !env.ACT }}
         env:
           AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
@@ -264,7 +263,7 @@ jobs:
           PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
         run: |
           pulumi login s3://fairbuddy-pulumi-state
-          uv run pytest -m integration tests/
+          uv run pytest -m integration infrastructure/tests
 
   pages-deploy:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
