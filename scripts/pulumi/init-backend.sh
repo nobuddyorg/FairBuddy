@@ -1,6 +1,8 @@
 #!/bin/bash
 # Description: Creates an S3 bucket to store Pulumi state files and configures it (check file for details).
 
+set -euo pipefail
+
 ################
 # THIS SCRIPT SETS UP THE PULUMI BACKEND FOR THE FAIRBUDDY PROJECT.
 # IT CREATES AN S3 BUCKET TO STORE PULUMI STATE FILES AND CONFIGURES IT WITH BEST PRACTICES FOR SECURITY AND DATA PROTECTION.
