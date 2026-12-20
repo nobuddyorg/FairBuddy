@@ -25,7 +25,7 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh -o /tmp/install.sh
           bash /tmp/install.sh
-          $HOME/.opengrep/cli/latest/opengrep --config auto --error --sarif-output=opengrep-results.sarif
+          "$HOME/.opengrep/cli/latest/opengrep" --config auto --error --sarif-output=opengrep-results.sarif
 
       - name: Upload SARIF to code scanning
         if: ${{ always() && !env.ACT }}
