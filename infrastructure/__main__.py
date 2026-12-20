@@ -1,8 +1,12 @@
-"""The Pulumi entrypoint: builds the stack and exports its outputs."""
+"""The pulumi entrypoint. All infrastructure components are imported and used here."""
 
 import pulumi
-from fairbuddy_infrastructure.config import load_settings
-from fairbuddy_infrastructure.stack import build
+from api import api_url
+from cognito import client, login_url, pool
+from dynamodb import table_name
 
-for key, value in build(load_settings()).items():
-    pulumi.export(key, value)
+pulumi.export("table_name", table_name)
+pulumi.export("api_url", api_url)
+pulumi.export("user_pool_id", pool.id)
+pulumi.export("user_pool_client_id", client.id)
+pulumi.export("login_url", login_url)

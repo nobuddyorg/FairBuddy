@@ -3,9 +3,9 @@
 
 set -euo pipefail
 
+# Creates a json file with the outputs of the Pulumi stack, which can be read by the services to get infrastructure details like table names, API endpoints, etc.
 pushd "$(dirname "${BASH_SOURCE[0]}")/../../infrastructure" > /dev/null || exit
-  TABLE_NAME="$(pulumi stack output table_name)"
-  export TABLE_NAME
+  pulumi stack output --json > ../services/libs/common/src/common/.infra-outputs.json
 popd > /dev/null || exit
 
 

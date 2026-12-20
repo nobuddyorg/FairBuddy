@@ -44,7 +44,7 @@
 
 - Separate AWS accounts for dev and prod, one Pulumi stack each, KMS secrets provider, OIDC deploy roles.
 - Until those accounts exist, everything runs as the `dev` stack in the current account.
-- Stack config: `fairbuddy:protect` (prod: `true`), `fairbuddy:siteUrl`, `fairbuddy:localDev`.
+- Stack config: `fairbuddy:protect` (prod: `true`) turns on deletion protection and drops the localhost origin and callbacks.
 
 ## Lambda packaging
 
