@@ -1,0 +1,29 @@
+name: Load Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: "API URL (stack output api_url)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece
+        with:
+          k6-version: '2.3.0'
+
+      - name: Run load test
+        env:
+          API_URL: ${{ inputs.api_url }}
+        run: k6 run frontend/load/api.js
