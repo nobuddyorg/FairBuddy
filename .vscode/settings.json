@@ -10,7 +10,6 @@
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff"
     },
-    "python.analysis.typeCheckingMode": "basic",
     "python.testing.pytestEnabled": true,
     "files.trimTrailingWhitespace": true,
     "files.insertFinalNewline": true,

@@ -9,7 +9,6 @@
         "amazonwebservices.aws-toolkit-vscode",
         "mhutchie.git-graph",
         "timonwong.shellcheck",
-        "foxundermoon.shell-format",
-        "DavidAnson.vscode-markdownlint"
+        "foxundermoon.shell-format"
     ]
 }

@@ -3,7 +3,6 @@ members = ["infrastructure", "services/api"]
 
 [dependency-groups]
 dev = [
-  "complexipy>=9.0.0",
   "pytest>=9.2.0",
   "awscli>=1.46.3",
   "boto3>=1.44.23",
@@ -20,35 +19,15 @@ addopts = "--import-mode=importlib"
 pythonpath = ["infrastructure"]
 
 [tool.coverage.run]
-omit = ["tests/*", "*/tests/*"]
+omit = ["*/tests/*"]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 120
-fix = true
 
 [tool.ruff.lint]
 select = ["ALL"]
-
-# Optional: Ignore rules that tend to create noise in real projects
-ignore = [
-  "D203",   # Conflicts with D211; Google style does NOT want a blank line before class docstrings
-  "D213",   # Conflicts with D212; Google style wants the summary on the same line as opening quotes
-  "CPY001", # No per-file copyright headers; LICENSE already covers this
-]
-
-[tool.ruff.lint.mccabe]
-max-complexity = 10
+ignore = ["D203", "D213", "CPY001"]
 
 [tool.ruff.lint.per-file-ignores]
-"**/test_*.py" = [
-  "ANN",    # Ignore annotation-enforcement rules in tests (type strictness usually adds noise here)
-  "D",      # Ignore all docstring rules in tests (tests are not public API)
-  "S101",   # Allow use of `assert` in pytest tests (normal and expected)
-  "INP001", # Allow tests to live outside explicit packages (no __init__.py required)
-  "TC002",  # Allow runtime third-party type imports in tests
-]
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
+"**/test_*.py" = ["ANN", "D", "S101", "INP001", "TC002"]

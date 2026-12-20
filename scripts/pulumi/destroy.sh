@@ -1,11 +1,8 @@
-#!/bin/bash
-# Description: This script destroys the infrastructure using Pulumi.
+#!/usr/bin/env bash
+# Description: Destroy the stack.
 
 set -euo pipefail
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../infrastructure" > /dev/null || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../../infrastructure"
 
-pulumi login s3://fairbuddy-pulumi-state
 pulumi destroy --stack "${STACK:-dev}"
-
-popd > /dev/null || exit

@@ -5,13 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "test": "NODE_OPTIONS=--disable-warning=DEP0205 playwright test",
     "typecheck": "tsc --noEmit",
     "knip": "knip",
     "test:unit": "vitest run",
+    "test:e2e": "NODE_OPTIONS=--disable-warning=DEP0205 playwright test",
     "test:mutation": "stryker run",
     "lighthouse": "lhci autorun"
   },

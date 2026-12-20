@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 
-import { withBasePath } from "./env";
+import { withBasePath } from "./basePath";
 
 afterEach(() => {
   vi.unstubAllEnvs();

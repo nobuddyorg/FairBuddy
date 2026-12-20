@@ -8,7 +8,6 @@
 [![codecov](https://codecov.io/gh/nobuddyorg/FairBuddy/graph/badge.svg?token=YLKGK4Y3YA)](https://codecov.io/gh/nobuddyorg/FairBuddy)
 ![Pytest](https://img.shields.io/badge/tested_with-pytest-blue?logo=pytest)
 ![Mutation score](https://nobuddyorg.github.io/FairBuddy/badges/mutation-badge.svg)
-![Complexipy](https://img.shields.io/badge/complexity-complexipy-black)
 ![OpenGrep](https://img.shields.io/badge/security-opengrep-blue)
 ![Zizmor](https://img.shields.io/badge/security-zizmor-blue)
 ![CodeQL](https://img.shields.io/badge/security-CodeQL-blue?logo=github)
@@ -18,13 +17,21 @@
 ![GitHub stars](https://img.shields.io/github/stars/nobuddyorg/FairBuddy?style=social)
 [![License](https://img.shields.io/github/license/nobuddyorg/FairBuddy)](https://github.com/nobuddyorg/FairBuddy/blob/main/LICENSE)
 
-In order install necessary dependencies, run:
+To install the dependencies, run:
 
 ```bash
 ./boot.sh
 ```
 
 _**Note**: This bootstrap script is designed for Unix-like environments (Linux/macOS) and relies on common tools such as bash and standard CLI utilities. Supporting native Windows (e.g., PowerShell) would introduce additional maintenance overhead and platform-specific complexity. Since this bootstrap is intended for developer use only and not part of the end-user product, Linux/macOS are the primary supported environments. Windows users are encouraged to use WSL2 as a compatible execution environment._
+
+## Architecture
+
+The decisions are in [docs/decisions.md](docs/decisions.md). The diagrams are in [docs/architecture.drawio](docs/architecture.drawio).
+
+![User flow](docs/architecture-user.png)
+
+![Deployment](docs/architecture-deployment.png)
 
 ## Run FairBuddy
 
@@ -61,35 +68,17 @@ uv run prek run --all-files
 or
 
 ```bash
-./buddy test precommit
+./buddy.sh test precommit
 ```
 
 The same check is done remotely during PullRequest action runs.
-
-### What Gets Checked
-
-On every commit the following hooks run automatically:
-
-- **Standard Hygiene Tasks** - line endings, whitespaces, ...
-- **Ruff lint** - checks Python code and auto-fixes issues
-- **Ruff format** - formats Python code
-- **Commitizen** - validates commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
-- **PyProject validation** - by validating the toml file
-- **MD Format** - formats markdown files
-- **MD Linting** - opinionated markdown formatting
-- **typos** - detecting typos in code and fixing them
-- **shellcheck** - checking shell scripts
-- **zizmor** - linting GitHub actions
-- **ty**- Python type checker
-- **complexipy** - Python checker for cognitive complexity
-- **opengrep** - Search security relevant patterns
 
 ### Commit Message Format
 
 Commit messages must follow Conventional Commits:
 
 ```text
-feat: add delete_item service
+feat: add expense splitting
 fix: correct DynamoDB table name
 docs: update README with setup instructions
 chore: bump ruff to 0.15.1
@@ -122,11 +111,7 @@ You can install Docker Desktop using their own installer from [https://www.docke
 
 Once Docker Desktop is running:
 
-- Install act:
-
-    ```bash
-    uv sync
-    ```
+- act is installed by `./boot.sh` (see `.brewfile`).
 
 - Create a `.secrets` file if your workflow uses secrets:
 

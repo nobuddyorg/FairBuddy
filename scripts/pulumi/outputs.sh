@@ -1,11 +1,8 @@
-#!/bin/bash
-# Description: This script prints the outputs of the Pulumi stack.
+#!/usr/bin/env bash
+# Description: Print the stack outputs.
 
 set -euo pipefail
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../infrastructure" > /dev/null || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../../infrastructure"
 
-pulumi login s3://fairbuddy-pulumi-state
 pulumi stack output --stack "${STACK:-dev}"
-
-popd > /dev/null || exit

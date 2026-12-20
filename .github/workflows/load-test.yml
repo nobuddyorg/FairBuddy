@@ -26,4 +26,4 @@ jobs:
       - name: Run load test
         env:
           API_URL: ${{ inputs.api_url }}
-        run: k6 run frontend/load/api.js
+        run: k6 run infrastructure/tests/load/api.js

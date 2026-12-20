@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 cd "$(dirname "$0")" || exit 1
 
@@ -37,6 +37,10 @@ print_help() {
   done
   echo
 }
+
+case "${1:-}" in
+  -h|--help) print_help; exit 0 ;;
+esac
 
 if [ $# -lt 2 ]; then
   print_help

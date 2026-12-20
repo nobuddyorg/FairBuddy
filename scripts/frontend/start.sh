@@ -1,11 +1,9 @@
-#!/bin/bash
-# Description: Local start of the frontend application
+#!/usr/bin/env bash
+# Description: Start the frontend dev server.
 
 set -euo pipefail
 
-pushd "$(dirname "${BASH_SOURCE[0]}")/../../frontend" > /dev/null || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../../frontend"
 
 npm ci
 npm run dev
-
-popd > /dev/null || exit
