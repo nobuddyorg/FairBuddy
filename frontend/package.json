@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "test": "NODE_OPTIONS=--disable-warning=DEP0205 playwright test"
+    "test": "NODE_OPTIONS=--disable-warning=DEP0205 playwright test",
+    "typecheck": "tsc --noEmit",
+    "knip": "knip",
+    "test:unit": "vitest run",
+    "test:mutation": "stryker run",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -17,14 +22,20 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.65.1",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.7",
+    "knip": "^6.57.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,0 +1,5 @@
+{
+  "testRunner": "vitest",
+  "mutate": ["app/**/*.ts", "!app/**/*.test.ts"],
+  "thresholds": { "break": 80 }
+}

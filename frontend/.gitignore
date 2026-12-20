@@ -48,3 +48,7 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 results/
+
+/.lighthouseci
+/.stryker-tmp
+/reports
