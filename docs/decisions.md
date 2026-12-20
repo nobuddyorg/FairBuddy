@@ -31,8 +31,9 @@
 
 - API Gateway HTTP API with a Cognito JWT authorizer on `ANY /{proxy+}`.
 - `OPTIONS /{proxy+}` has no authorizer, so browser preflights are not rejected.
-- One Lambda (Python 3.14, arm64), routed with Powertools. Domain logic (money, splits, balances) stays free of AWS code; data access goes through a repository.
-- Each function's role allows only item operations on the table and its indexes.
+- One Lambda (Python 3.14, arm64, 512 MB, 10 s) in `services/api`, routed with Powertools. Domain logic (money, splits, balances) stays free of AWS code; data access goes through a repository.
+- The Lambda gets the table name as `TABLE_NAME`. Its role allows only item operations on the table and its indexes.
+- Logs are kept 14 days. The stage throttles at 10 requests per second (burst 20).
 
 ## Identity
 
@@ -45,9 +46,10 @@
 - Separate AWS accounts for dev and prod, one Pulumi stack each, KMS secrets provider, OIDC deploy roles.
 - Until those accounts exist, everything runs as the `dev` stack in the current account.
 - Stack config: `fairbuddy:protect` (prod: `true`) turns on deletion protection and drops the localhost origin and callbacks.
+- The scripts act on `$STACK` (default `dev`).
+- The Pages build reads the repository variables `API_URL`, `LOGIN_URL` and `USER_POOL_CLIENT_ID` (stack outputs, not secrets), for example `gh variable set API_URL --body "$(pulumi stack output api_url)"`.
 
 ## Lambda packaging
 
 - `./buddy.sh service package` builds `build/lambda/api` with `uv export --no-editable` and `uv pip install --target`.
-- `--no-sources` is required: otherwise uv installs workspace libraries such as `common` as editable `.pth` links, which do not work on Lambda.
 - `./buddy.sh pulumi deploy` packages first.

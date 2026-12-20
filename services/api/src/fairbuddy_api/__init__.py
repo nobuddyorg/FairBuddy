@@ -1,0 +1,1 @@
+"""FairBuddy API package."""

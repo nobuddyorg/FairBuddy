@@ -1,8 +1,0 @@
-.DS_Store
-.venv/
-__pycache__/
-*.pyc
-.env
-
-# pulumi output
-.infra-outputs.json

@@ -42,6 +42,9 @@ jobs:
       - run: npm run build
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+          NEXT_PUBLIC_LOGIN_URL: ${{ vars.LOGIN_URL }}
+          NEXT_PUBLIC_USER_POOL_CLIENT_ID: ${{ vars.USER_POOL_CLIENT_ID }}
       - run: test -d out && test -f out/index.html
       - run: touch out/.nojekyll
 

@@ -1,19 +1,15 @@
 """Defines the HTTP API with a Cognito JWT authorizer in front of the Lambda."""
 
 import json
-from urllib.parse import urlsplit
 
 import pulumi
 import pulumi_aws as aws
-from cognito import LOCAL_URL, SITE_URL, client, issuer, protect
+from cognito import client, issuer
 from dynamodb import table
-
-stack = pulumi.get_stack()
-name = f"fairbuddy-{stack}"
-site_origin = "{0.scheme}://{0.netloc}".format(urlsplit(SITE_URL))
+from settings import app_origins, prefix
 
 role = aws.iam.Role(
-    f"{name}-api",
+    f"{prefix}-lambda",
     assume_role_policy=json.dumps(
         {
             "Version": "2012-10-17",
@@ -24,12 +20,12 @@ role = aws.iam.Role(
     ),
 )
 aws.iam.RolePolicyAttachment(
-    f"{name}-api-logs",
+    f"{prefix}-lambda-logs",
     role=role.name,
     policy_arn=aws.iam.ManagedPolicy.AWS_LAMBDA_BASIC_EXECUTION_ROLE,
 )
 aws.iam.RolePolicy(
-    f"{name}-api-table",
+    f"{prefix}-lambda-table",
     role=role.id,
     policy=table.arn.apply(
         lambda arn: json.dumps(
@@ -56,28 +52,33 @@ aws.iam.RolePolicy(
     ),
 )
 
+log_group = aws.cloudwatch.LogGroup(f"{prefix}-lambda", name=f"/aws/lambda/{prefix}-api", retention_in_days=14)
+
 function = aws.lambda_.Function(
-    f"{name}-api",
+    f"{prefix}-lambda",
     runtime=aws.lambda_.Runtime.PYTHON3D14,
     architectures=["arm64"],
-    handler="add_item.main.lambda_handler",
+    handler="fairbuddy_api.main.lambda_handler",
     code=pulumi.FileArchive("../build/lambda/api"),
     role=role.arn,
+    memory_size=512,
+    timeout=10,
+    logging_config=aws.lambda_.FunctionLoggingConfigArgs(log_format="Text", log_group=log_group.name),
     environment=aws.lambda_.FunctionEnvironmentArgs(variables={"TABLE_NAME": table.name}),
 )
 
 api = aws.apigatewayv2.Api(
-    name,
+    prefix,
     protocol_type="HTTP",
     cors_configuration=aws.apigatewayv2.ApiCorsConfigurationArgs(
-        allow_origins=[site_origin] if protect else [site_origin, LOCAL_URL],
+        allow_origins=app_origins,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["authorization", "content-type"],
     ),
 )
 
 authorizer = aws.apigatewayv2.Authorizer(
-    f"{name}-cognito",
+    f"{prefix}-cognito",
     api_id=api.id,
     authorizer_type="JWT",
     identity_sources=["$request.header.Authorization"],
@@ -85,7 +86,7 @@ authorizer = aws.apigatewayv2.Authorizer(
 )
 
 integration = aws.apigatewayv2.Integration(
-    name,
+    prefix,
     api_id=api.id,
     integration_type="AWS_PROXY",
     integration_uri=function.arn,
@@ -94,7 +95,7 @@ integration = aws.apigatewayv2.Integration(
 target = integration.id.apply(lambda integration_id: f"integrations/{integration_id}")
 
 aws.apigatewayv2.Route(
-    f"{name}-any",
+    f"{prefix}-any",
     api_id=api.id,
     route_key="ANY /{proxy+}",
     target=target,
@@ -102,17 +103,26 @@ aws.apigatewayv2.Route(
     authorizer_id=authorizer.id,
 )
 aws.apigatewayv2.Route(
-    f"{name}-preflight",
+    f"{prefix}-preflight",
     api_id=api.id,
     route_key="OPTIONS /{proxy+}",
     target=target,
     authorization_type="NONE",
 )
 
-stage = aws.apigatewayv2.Stage(name, api_id=api.id, name="$default", auto_deploy=True)
+stage = aws.apigatewayv2.Stage(
+    prefix,
+    api_id=api.id,
+    name="$default",
+    auto_deploy=True,
+    default_route_settings=aws.apigatewayv2.StageDefaultRouteSettingsArgs(
+        throttling_burst_limit=20,
+        throttling_rate_limit=10,
+    ),
+)
 
 aws.lambda_.Permission(
-    f"{name}-invoke",
+    f"{prefix}-invoke",
     action="lambda:InvokeFunction",
     function=function.name,
     principal="apigateway.amazonaws.com",
