@@ -206,8 +206,6 @@ jobs:
         run: npm ci
 
       - name: Build static export
-        env:
-          PAGES_BASE_PATH: /FairBuddy
         run: npm run build
 
       - name: Install Playwright Browsers
