@@ -4,17 +4,12 @@ import hashlib
 
 import pulumi
 import pulumi_aws as aws
+from settings import app_urls, prefix, protect
 
-SITE_URL = "https://nobuddy.org/FairBuddy"
-LOCAL_URL = "http://localhost:3000"
 CLASSIC_HOSTED_UI = 1
 
-stack = pulumi.get_stack()
-protect = pulumi.Config("fairbuddy").get_bool("protect") or False
-app_urls = [SITE_URL] if protect else [SITE_URL, LOCAL_URL]
-
 pool = aws.cognito.UserPool(
-    f"fairbuddy-{stack}",
+    prefix,
     username_attributes=["email"],
     auto_verified_attributes=["email"],
     password_policy=aws.cognito.UserPoolPasswordPolicyArgs(
@@ -34,7 +29,7 @@ pool = aws.cognito.UserPool(
 )
 
 client = aws.cognito.UserPoolClient(
-    f"fairbuddy-{stack}-web",
+    f"{prefix}-web",
     user_pool_id=pool.id,
     generate_secret=False,
     allowed_oauth_flows_user_pool_client=True,
@@ -48,15 +43,17 @@ client = aws.cognito.UserPoolClient(
 )
 
 domain = aws.cognito.UserPoolDomain(
-    f"fairbuddy-{stack}",
+    prefix,
     domain=aws.get_caller_identity_output().account_id.apply(
-        lambda account: f"fairbuddy-{stack}-{hashlib.sha256(account.encode()).hexdigest()[:8]}",
+        lambda account: f"{prefix}-{hashlib.sha256(account.encode()).hexdigest()[:8]}",
     ),
     user_pool_id=pool.id,
     managed_login_version=CLASSIC_HOSTED_UI,
 )
 
 issuer = pool.endpoint.apply(lambda endpoint: f"https://{endpoint}")
-login_url = pulumi.Output.all(domain.domain, pool.endpoint).apply(
-    lambda args: f"https://{args[0]}.auth.{args[1].split('.')[1]}.amazoncognito.com",
+login_url = pulumi.Output.format(
+    "https://{0}.auth.{1}.amazoncognito.com",
+    domain.domain,
+    aws.get_region_output().region,
 )

@@ -15,6 +15,6 @@ fi
 
 uv sync
 pulumi login s3://fairbuddy-pulumi-state
-uv run pytest
+uv run pytest -m integration infrastructure/tests
 
 popd > /dev/null || exit

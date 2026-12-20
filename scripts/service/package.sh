@@ -9,9 +9,8 @@ out="build/lambda/api"
 rm -rf "$out"
 mkdir -p "$out"
 
-uv export --package add-item --frozen --no-dev --no-editable --quiet -o build/lambda/requirements.txt
+uv export --package fairbuddy-api --frozen --no-dev --no-editable --quiet -o build/lambda/requirements.txt
 uv pip install \
-  --no-sources \
   --no-installer-metadata \
   --no-compile-bytecode \
   --python-platform aarch64-manylinux2014 \
