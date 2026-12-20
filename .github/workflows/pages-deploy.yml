@@ -1,7 +1,6 @@
 name: Deploy Pages
 
 on:
-  # Called from ci.yml after all checks pass on main, so a red CI never deploys.
   workflow_call:
   workflow_dispatch:
 
@@ -18,7 +17,7 @@ jobs:
 
     permissions:
       contents: read
-      pages: read # configure-pages reads the site URL
+      pages: read
 
     defaults:
       run:

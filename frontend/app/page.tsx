@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-// next/image does not prefix basePath for static assets, so add it manually.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function Home() {
