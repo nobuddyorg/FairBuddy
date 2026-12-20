@@ -543,10 +543,15 @@ wheels = [
 [[package]]
 name = "fairbuddy-infrastructure"
 version = "0.1.0"
-source = { virtual = "infrastructure" }
+source = { editable = "infrastructure" }
 dependencies = [
     { name = "pulumi" },
     { name = "pulumi-aws" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "boto3" },
 ]
 
 [package.metadata]
@@ -556,7 +561,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = []
+dev = [{ name = "boto3" }]
 
 [[package]]
 name = "frozenlist"

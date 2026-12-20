@@ -1,6 +1,8 @@
-"""The pulumi entrypoint. All infrastructure components are imported and used here."""
+"""The Pulumi entrypoint: builds the stack and exports its outputs."""
 
 import pulumi
-from dynamodb import table_name
+from fairbuddy_infrastructure.config import load_settings
+from fairbuddy_infrastructure.stack import build
 
-pulumi.export("table_name", table_name)
+for key, value in build(load_settings()).items():
+    pulumi.export(key, value)

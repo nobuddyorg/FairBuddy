@@ -15,7 +15,7 @@ def lambda_handler(event: dict, context: LambdaContext) -> str:
     logger.info("start request_id=%s", getattr(context, "aws_request_id", "-"))
     logger.info("event=%s", event)
 
-    logger.info("Using table: %s", load_settings().pulumi_outputs.get("table_name"))
+    logger.info("Using table: %s", load_settings().table_name)
     return "Item added successfully!"
 
 

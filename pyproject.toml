@@ -40,6 +40,7 @@ ignore = [
 max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
+"infrastructure/__main__.py" = ["INP001"] # Pulumi runs it as a script, not as part of a package
 "**/test_*.py" = [
   "ANN",    # Ignore annotation-enforcement rules in tests (type strictness usually adds noise here)
   "D",      # Ignore all docstring rules in tests (tests are not public API)
