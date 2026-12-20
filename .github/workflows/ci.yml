@@ -214,6 +214,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build static export
+        env:
+          PAGES_BASE_PATH: /FairBuddy
+        run: npm run build
+
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
@@ -275,3 +280,13 @@ jobs:
         run: |
           pulumi login s3://fairbuddy-pulumi-state
           uv run pytest -m integration tests/
+
+  pages-deploy:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs:
+      - integration-tests
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: $/.github/workflows/pages-deploy.yml

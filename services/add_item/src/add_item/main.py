@@ -1,6 +1,5 @@
 """AWS Lambda function to add an item to a DynamoDB table."""
 
-import boto3
 from aws_lambda_powertools import Logger
 from aws_lambda_powertools.logging import correlation_paths
 from aws_lambda_powertools.utilities.typing import LambdaContext
@@ -8,8 +7,6 @@ from common.config import load_settings
 from common.local_lambda_context import get_context
 
 logger = Logger()
-
-dynamodb = boto3.client("dynamodb")
 
 
 @logger.inject_lambda_context(correlation_id_path=correlation_paths.LAMBDA_FUNCTION_URL)

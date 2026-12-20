@@ -1,8 +1,8 @@
 name: Deploy Pages
 
 on:
-  push:
-    branches: [ main ]
+  # Called from ci.yml after all checks pass on main, so a red CI never deploys.
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          PAGES_BASE_PATH: /FairBuddy
       - run: test -d out && test -f out/index.html
       - run: touch out/.nojekyll
 
