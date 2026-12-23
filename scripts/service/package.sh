@@ -10,6 +10,7 @@ rm -rf "$out"
 mkdir -p "$out"
 
 uv export --package fairbuddy-api --frozen --no-dev --no-editable --quiet -o build/lambda/requirements.txt
+# uv caches the build of fairbuddy-api and misses source changes, so it is always rebuilt.
 uv pip install \
   --no-installer-metadata \
   --no-compile-bytecode \
@@ -17,4 +18,5 @@ uv pip install \
   --python 3.14 \
   --target "$out" \
   --quiet \
+  --refresh-package fairbuddy-api \
   -r build/lambda/requirements.txt
