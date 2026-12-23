@@ -30,7 +30,7 @@
 ## API
 
 - API Gateway HTTP API with a Cognito JWT authorizer on `ANY /{proxy+}`.
-- `OPTIONS /{proxy+}` has no authorizer, so browser preflights are not rejected.
+- `OPTIONS /{proxy+}` has no authorizer, so browser preflights are not rejected. The Lambda answers them with 204, and API Gateway adds the CORS headers.
 - One Lambda (Python 3.14, arm64, 512 MB, 10 s) in `services/api`, routed with Powertools. Domain logic (money, splits, balances) stays free of AWS code; data access goes through a repository.
 - The Lambda gets the table name as `TABLE_NAME`. Its role allows only item operations on the table and its indexes.
 - Logs are kept 14 days. The stage throttles at 10 requests per second (burst 20).
@@ -47,6 +47,7 @@
 - Until those accounts exist, everything runs as the `dev` stack in the current account.
 - Stack config: `fairbuddy:protect` (prod: `true`) turns on deletion protection and drops the localhost origin and callbacks.
 - The scripts act on `$STACK` (default `dev`). The region is `eu-central-1`, pinned in the stack config.
+- The `Stack` workflow deploys or destroys the `dev` stack on GitHub. It is started by hand and shows the outputs in its summary. After a deploy that creates the stack anew, the repository variables below need the new outputs.
 - The Pages build reads the repository variables `API_URL`, `LOGIN_URL` and `USER_POOL_CLIENT_ID` (stack outputs, not secrets), for example `gh variable set API_URL --body "$(pulumi stack output api_url)"`.
 
 ## Lambda packaging

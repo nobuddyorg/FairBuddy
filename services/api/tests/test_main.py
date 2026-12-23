@@ -18,14 +18,14 @@ class Context:
 CONTEXT = cast("LambdaContext", Context())
 
 
-def request(path: str) -> dict:
+def request(path: str, method: str = "GET") -> dict:
     return {
         "version": "2.0",
         "routeKey": "ANY /{proxy+}",
         "rawPath": path,
         "headers": {},
         "requestContext": {
-            "http": {"method": "GET", "path": path},
+            "http": {"method": method, "path": path},
             "requestId": "correlation-id",
             "stage": "$default",
             "authorizer": {"jwt": {"claims": {"sub": "user-1"}}},
@@ -44,6 +44,15 @@ def test_unknown_route_is_not_found():
     response = lambda_handler(request("/unknown"), CONTEXT)
 
     assert response["statusCode"] == HTTPStatus.NOT_FOUND
+
+
+def test_preflight_succeeds_without_a_signed_in_user():
+    event = request("/groups/1", method="OPTIONS")
+    del event["requestContext"]["authorizer"]
+
+    response = lambda_handler(event, CONTEXT)
+
+    assert response["statusCode"] == HTTPStatus.NO_CONTENT
 
 
 def test_logs_carry_the_request_id():
