@@ -1,6 +1,11 @@
 [tool.uv.workspace]
 members = ["infrastructure", "services/api"]
 
+[tool.uv]
+exclude-newer = "7 days"
+# awscli caps docutils at 0.19, which has CVE-2026-144963 and CVE-2026-144966.
+override-dependencies = ["docutils>=0.23.1"]
+
 [dependency-groups]
 dev = [
   "pytest>=9.2.0",
