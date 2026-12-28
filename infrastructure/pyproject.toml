@@ -2,4 +2,4 @@
 name = "fairbuddy-infrastructure"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = ["pulumi>=3.280.0,<4.0.0", "pulumi-aws>=7.0.0,<8.0.0"]
+dependencies = ["pulumi>=3.281.0,<4.0.0", "pulumi-aws>=7.0.0,<8.0.0"]
